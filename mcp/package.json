@@ -1,0 +1,22 @@
+{
+  "name": "thunderbird-mcp-server",
+  "version": "0.2.0",
+  "description": "MCP server exposing local Thunderbird mail and calendar to MCP clients via a native messaging host.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "thunderbird-mcp": "server.js"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Mohamed Zaki",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0",
+    "zod": "^3.24.1"
+  }
+}
