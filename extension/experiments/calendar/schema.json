@@ -1,0 +1,72 @@
+[
+  {
+    "namespace": "tbCalendar",
+    "description": "Minimal calendar access for the Thunderbird MCP Bridge (TB-12 Calendar, TB-13 Events, TB-14 Meetings).",
+    "functions": [
+      {
+        "name": "listCalendars",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "listEvents",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "calendarId", "type": "string", "description": "Empty string = all calendars" },
+          { "name": "start", "type": "string", "description": "ISO date-time, empty = now" },
+          { "name": "end", "type": "string", "description": "ISO date-time, empty = start + 30 days" },
+          { "name": "meetingsOnly", "type": "boolean" },
+          { "name": "limit", "type": "integer", "minimum": 1, "maximum": 500 }
+        ]
+      },
+      {
+        "name": "getEvent",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "calendarId", "type": "string" },
+          { "name": "eventId", "type": "string" }
+        ]
+      },
+      {
+        "name": "createEvent",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "calendarId", "type": "string" },
+          { "name": "event", "type": "object", "additionalProperties": { "type": "any" } }
+        ]
+      },
+      {
+        "name": "updateEvent",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "calendarId", "type": "string" },
+          { "name": "eventId", "type": "string" },
+          { "name": "event", "type": "object", "additionalProperties": { "type": "any" } }
+        ]
+      },
+      {
+        "name": "deleteEvent",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "calendarId", "type": "string" },
+          { "name": "eventId", "type": "string" }
+        ]
+      },
+      {
+        "name": "cancelEvent",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "calendarId", "type": "string" },
+          { "name": "eventId", "type": "string" }
+        ]
+      }
+    ]
+  }
+]
