@@ -1,0 +1,7 @@
+{
+  "name": "tb_mcp_host",
+  "description": "Native messaging host that bridges the Thunderbird MCP MailExtension to a local Windows named pipe.",
+  "path": "C:\\Users\\<YOUR-USERNAME>\\path\\to\\thunderbird-mcp\\host\\native-host.cmd",
+  "type": "stdio",
+  "allowed_extensions": ["thunderbird-mcp@mohamed-zaki.dev"]
+}
