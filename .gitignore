@@ -1,0 +1,7 @@
+node_modules/
+*.xpi
+*.zip
+dist/
+build/
+host/*.local.json
+.backup-v0.1/
