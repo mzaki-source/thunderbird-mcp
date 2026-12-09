@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Thunderbird MCP Bridge",
+  "version": "0.2.0",
+  "description": "MailExtension bridge exposing local Thunderbird mail and calendar to an MCP server over native messaging.",
+  "author": "Mohamed Zaki",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "thunderbird-mcp@mohamed-zaki.dev",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "accountsRead",
+    "messagesRead",
+    "messagesUpdate",
+    "messagesMove",
+    "messagesDelete",
+    "messagesTags",
+    "compose",
+    "compose.save",
+    "compose.send",
+    "nativeMessaging"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "experiment_apis": {
+    "tbCalendar": {
+      "schema": "experiments/calendar/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["tbCalendar"]],
+        "script": "experiments/calendar/implementation.js"
+      }
+    }
+  }
+}
