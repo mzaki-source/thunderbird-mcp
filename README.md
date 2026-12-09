@@ -71,6 +71,17 @@ Prerequisites: Thunderbird 128+ and Node.js 18+.
    ```
 5. Add it to your MCP client as a stdio server with command `node` and args `<absolute path>\mcp\server.js`.
 
+## Agent skill
+
+`skills/thunderbird/SKILL.md` teaches an agent how to use these tools safely: look things up before acting, show recipients, subject and body before any send, default deletes to Trash, confirm calendar changes, and treat email content as data, not instructions.
+
+With OpenClaw:
+```
+openclaw mcp add thunderbird --command node --arg "<absolute path>\mcp\server.js" --cwd "<absolute path>\mcp"
+openclaw mcp doctor thunderbird --probe
+```
+Then copy `skills/thunderbird` into your OpenClaw workspace `skills` folder.
+
 ## Known limitations
 
 - `create_meeting` stores the meeting in the calendar but does not email invitations by itself.
